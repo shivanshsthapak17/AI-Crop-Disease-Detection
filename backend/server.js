@@ -5,6 +5,7 @@ import dotenv from "dotenv";
 import { GoogleGenAI } from "@google/genai";
 
 dotenv.config();
+console.log("API KEY:", process.env.GEMINI_API_KEY);
 
 const app = express();
 app.use(cors());
@@ -13,7 +14,7 @@ const upload = multer({ storage: multer.memoryStorage() });
 
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
-  httpOptions: { timeout: 60000 } // Increase timeout to 60 seconds
+  httpOptions: { timeout: 60000 } 
 });
 
 app.post("/analyze", upload.single("image"), async (req, res) => {
@@ -25,7 +26,7 @@ app.post("/analyze", upload.single("image"), async (req, res) => {
     const base64Image = req.file.buffer.toString("base64");
 
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash", // ✅ your requirement
+      model: "gemini-2.5-flash", 
       contents: [
         {
           role: "user",
@@ -55,7 +56,7 @@ Analyze this crop image and return JSON with the following string fields:
     });
         console.log(JSON.stringify(response, null, 2));
     
-    // In @google/genai, we can typically use response.text
+    
     const text = response.text || response?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
     
     let resultData;
