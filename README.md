@@ -141,7 +141,7 @@ http://localhost:5173
 
 ## 👨‍💻 Author
 
-**Shivam Patel**
+**Shivansh Sthapak**
 
 ---
 
